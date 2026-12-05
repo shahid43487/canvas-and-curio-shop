@@ -33,6 +33,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           card_id?: string | null
           category?: string
@@ -97,7 +98,7 @@ export type Database = {
           is_active: boolean
           is_archived: boolean
           is_secret: boolean
-          layers: Json
+          layers: NonNullable<Json>
           motion_enabled: boolean
           rarity: string
           set_id: string | null
@@ -106,6 +107,7 @@ export type Database = {
           sound_url: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           background_url?: string | null
           border_enabled?: boolean
@@ -116,7 +118,7 @@ export type Database = {
           is_active?: boolean
           is_archived?: boolean
           is_secret?: boolean
-          layers?: Json
+          layers?: NonNullable<Json>
           motion_enabled?: boolean
           rarity?: string
           set_id?: string | null
@@ -135,7 +137,7 @@ export type Database = {
           is_active?: boolean
           is_archived?: boolean
           is_secret?: boolean
-          layers?: Json
+          layers?: NonNullable<Json>
           motion_enabled?: boolean
           rarity?: string
           set_id?: string | null
@@ -171,6 +173,7 @@ export type Database = {
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           claim_enabled?: boolean
           claim_end?: string | null
@@ -213,6 +216,7 @@ export type Database = {
           progress: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           achievement_id: string
           claimed_at?: string | null
@@ -235,18 +239,19 @@ export type Database = {
           card_id: string | null
           card_type: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           rarity: string
           serial_number: string
           source_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           acquired_at?: string
           card_id?: string | null
           card_type: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           rarity?: string
           serial_number?: string
           source_id: string
@@ -257,7 +262,7 @@ export type Database = {
           card_id?: string | null
           card_type?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           rarity?: string
           serial_number?: string
           source_id?: string
@@ -285,6 +290,7 @@ export type Database = {
           used_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           description?: string
@@ -320,6 +326,7 @@ export type Database = {
           variation_id: string | null
           variation_name: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -384,6 +391,7 @@ export type Database = {
           total_amount: number
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           bkash_transaction_id?: string | null
           coupon_id?: string | null
@@ -427,7 +435,7 @@ export type Database = {
       product_variations: {
         Row: {
           bundle_quantity: number
-          button_config: Json
+          button_config: NonNullable<Json>
           compare_at_price: number | null
           created_at: string
           display_order: number
@@ -441,9 +449,10 @@ export type Database = {
           stock: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bundle_quantity?: number
-          button_config?: Json
+          button_config?: NonNullable<Json>
           compare_at_price?: number | null
           created_at?: string
           display_order?: number
@@ -459,7 +468,7 @@ export type Database = {
         }
         Update: {
           bundle_quantity?: number
-          button_config?: Json
+          button_config?: NonNullable<Json>
           compare_at_price?: number | null
           created_at?: string
           display_order?: number
@@ -504,6 +513,7 @@ export type Database = {
           tag: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           batch?: string
           color?: string
@@ -553,6 +563,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string
           display_name?: string
@@ -580,6 +591,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           claimed_at?: string
           fulfilled_at?: string | null
@@ -618,17 +630,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -660,7 +673,10 @@ export type Database = {
         }
         Returns: string
       }
-      refresh_club_progress: { Args: never; Returns: undefined }
+      refresh_club_progress: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
     }
     Enums: {
       payment_method: "cod" | "bkash"
